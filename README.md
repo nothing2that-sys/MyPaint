@@ -1,99 +1,111 @@
 # MyPaint
 
-MyPaint는 Windows용 한국어 그림 편집기입니다. 상단에서 도구와 색을 고르고 한 장의 캔버스에 그리거나 이미지를 편집할 수 있습니다. 로컬 MCP를 켜면 AI 채팅에서 같은 캔버스의 상태를 확인하고, 배율을 바꾸거나 직선을 그릴 수 있습니다.
+**그림판처럼 그리고 편집하는 Windows 앱입니다.** 상단에서 도구와 색을 고르고 한 장의 캔버스에서 작업합니다. 로컬 MCP를 켜면 AI 채팅에서도 같은 캔버스를 조회하고, 확대하거나 직선을 그릴 수 있습니다.
 
-**[MyPaint.exe 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/MyPaint.exe)** · [기본 사용 영상](#기본-사용-영상) · [MCP 사용 영상](#mcp-사용-영상)
+[MyPaint.exe 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/MyPaint.exe) · [기본 사용](#기본-사용) · [MCP 사용](#mcp-사용) · [설계와 제작](#설계와-제작)
 
-![MyPaint에서 상단 도구와 색상 팔레트로 도형을 그린 작업 화면](docs/media/mypaint-editor.png)
+![MyPaint 작업 화면. 위에는 도구와 색상, 가운데는 편집 중인 그림, 아래에는 이미지 크기와 배율이 표시됩니다.](docs/media/mypaint-editor.png)
 
-## 프로그램 콘셉트와 주요 기능
+**상단**에서 도구·색·굵기를 고르고 **가운데**에서 그리고 편집합니다. **하단**에서 이미지 크기와 배율을 확인합니다. 좁은 창에서는 일부 도구를 **더보기**에서 열 수 있습니다.
 
-기본 그림판처럼 열기, 그리기, 일부 영역 수정, 저장을 한 화면에서 처리하는 것이 목표입니다. 도구와 색을 상단에 모으고 창이 좁아지면 일부 도구를 **더보기** 메뉴로 접습니다. 직접 그리던 작업을 그대로 두고 AI에 간단한 편집을 맡길 수 있도록, MCP가 그린 선도 일반 편집 이력에 기록하도록 설계했습니다.
+## 기본 사용
 
-| 영역 | 기능 |
-| --- | --- |
-| 그리기 | 연필, 브러시, 지우개, 직선, 사각형, 타원, 채우기, 스포이드, 텍스트 |
-| 색상과 모양 | 전경색·배경색, 색상 선택, 선 굵기, Shift로 45° 직선·정사각형·정원 |
-| 영역 편집 | 사각형 선택, 이동, 복사·붙여넣기, 삭제, 선택 영역 자르기 |
-| 이미지와 보기 | 회전·뒤집기·크기 조정, 확대·축소, 스크롤, 화면에 맞추기 |
-| 파일과 이력 | BMP·PNG·JPEG 열기와 저장, 실행 취소와 다시 실행 |
+### 영상 · 도형 그리기부터 자르기까지
 
-## 기본 사용법
+https://github.com/user-attachments/assets/7aef71a5-8056-415b-a001-84aee47f707f
 
-1. Windows 10/11 x64에서 `MyPaint.exe`를 실행합니다. `Ctrl+N`으로 새 캔버스를 만들거나 `Ctrl+O`로 이미지를 엽니다.
-2. 상단에서 도구와 전경색을 선택하고 캔버스에 그립니다. 직선·사각형·타원 도구에서 `Shift`를 누른 채 드래그하면 각도나 비율을 맞출 수 있습니다. 텍스트는 `Enter`로 확정합니다.
-3. **선택**으로 영역을 잡은 뒤 `Ctrl+C`, `Ctrl+V`로 복사해 이동할 수 있습니다. 붙여넣은 영역 밖을 클릭하거나 `Enter`를 누르면 배치가 확정됩니다. 선택 영역만 남기려면 **이미지 → 자르기**를 사용합니다.
-4. **보기 → 화면에 맞추기**로 전체 그림을 확인합니다. `Ctrl+Z`와 `Ctrl+Y`로 편집을 되돌리거나 다시 실행하고, `Ctrl+S`로 저장합니다.
-
-### 기본 사용 영상
-
-[![MyPaint 기본 사용 영상 미리보기](docs/media/mypaint-basic-preview.gif)](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-basic-demo.mp4)
-
-[기본 사용 영상 MP4](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-basic-demo.mp4)
-
-## 나만의 기능 · AI 채팅에서 MyPaint 조작
-
-로컬 MCP는 AI 클라이언트가 실행 중인 MyPaint에 편집 요청을 전달하는 기능입니다. “캔버스를 200%로 확대하고 파란 선을 그려줘”라고 요청하면 MyPaint 창에 결과가 반영됩니다. **MCP 명령 로그**에서 클라이언트, 명령, 결과를 확인할 수 있습니다. 모델 이름은 클라이언트나 등록 인수로 전달된 경우 표시합니다.
-
-![Antigravity가 캔버스 상태 조회, 배율 변경, 직선 그리기에 성공한 MyPaint 명령 로그](docs/media/mypaint-mcp.png)
-
-### 연결과 사용법
-
-1. 상단 **?** 또는 **MCP → 연결 안내**를 엽니다. **스킬 없이 바로 사용**은 지시문을 복사하고 마지막 `원하는 동작:` 아래에 요청을 적습니다. **스킬 설치용**은 `mypaint` 스킬과 서버를 등록해 다음 채팅에서 짧은 요청으로 재사용하는 방식입니다.
-2. 같은 Windows 로그인 세션의 로컬 AI 클라이언트에 안내문을 붙여넣습니다. 처음 연결하면 안내문에 표시된 현재 `MyPaint.exe` 경로와 `--mcp-stdio` 인수로 서버를 등록합니다. Codex CLI, Claude Code, `agy.exe`와 Antigravity 데스크톱 앱의 등록 예시가 들어 있습니다. [Codex MCP 설정](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Claude Code MCP 설정](https://code.claude.com/docs/en/mcp) · [Antigravity MCP 설정](https://antigravity.google/docs/mcp/)
-3. MyPaint에서 **MCP 꺼짐**을 눌러 켠 뒤, AI 채팅에서 아래처럼 요청합니다. 클라이언트가 도구 호출을 확인하면 필요한 호출을 승인합니다. MyPaint 상단 **로그**에서 결과를 다시 열어 볼 수 있습니다.
-
-> MyPaint 캔버스 상태를 조회해 줘. 화면을 200%로 확대하고, 이미지 좌표 (210, 200)에서 (575, 370)까지 `#0055AA` 색으로 12픽셀 직선을 그려 줘.
-
-| MCP 도구 | 동작 |
-| --- | --- |
-| `get_canvas_state` | 픽셀 폭·높이, 표시 배율, 미저장 변경 여부를 조회합니다. |
-| `set_zoom` | `percent` 25~800으로 표시 배율을 바꿉니다. |
-| `draw_line` | 이미지 왼쪽 위를 `(0, 0)`으로 하는 두 픽셀 좌표를 `#RRGGBB` 색과 1~64px 굵기의 선으로 잇습니다. |
-
-### MCP 사용 영상
-
-Antigravity CLI가 실제로 호출한 세 명령과 MyPaint 화면에 반영된 결과를 보여줍니다.
-
-[![캔버스 상태 조회, 200% 확대와 직선 그리기의 MCP 시연 미리보기](docs/media/mypaint-mcp-preview.gif)](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-mcp-demo.mp4)
-
-[MCP 사용 영상 MP4](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-mcp-demo.mp4)
-
-## 설계와 구현
-
-캔버스와 기본 그리기를 먼저 구현하고 선택·변환·이력·저장을 연결했습니다. 이후 일반 편집과 같은 문서 모델을 쓸 수 있도록 MCP 명령을 추가했습니다. 개발에는 C++14, MFC, Windows SDK의 GDI·GDI+를 사용했습니다.
-
-| 구성 | 구현 방식 |
-| --- | --- |
-| 화면과 입력 | MFC 대화 상자가 메뉴·도구·단축키를 연결합니다. 캔버스 창은 화면 좌표를 이미지 좌표로 변환하고 32비트 DIB와 이중 버퍼로 캔버스와 미리보기를 그립니다. |
-| 문서와 이력 | 문서 모델이 픽셀을 관리합니다. Undo/Redo는 일반 편집의 변경 영역과 치수가 바뀌는 변환을 각각 기록하며, 이력 메모리를 192 MiB로 제한합니다. |
-| 이미지 입출력 | GDI+로 BMP·PNG·JPEG를 읽고 씁니다. 저장은 임시 파일에 완성한 뒤 대상 파일을 교체합니다. |
-| MCP 통신 | `MyPaint.exe --mcp-stdio`가 JSON-RPC를 받아 같은 Windows 로그온 세션의 명명된 파이프로 전달합니다. 실행 중인 MyPaint가 GUI 스레드에서 요청을 적용하고 결과를 로그에 남깁니다. |
+[기본 사용 영상 MP4 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-basic-demo.mp4)
 
 ```mermaid
 flowchart LR
-    Client[로컬 AI 클라이언트] -->|MCP stdio| Bridge[MyPaint.exe 브리지]
-    Bridge -->|Windows 명명된 파이프| Dialog[MyPaint GUI]
-    Dialog --> Canvas[캔버스와 편집 이력]
-    Dialog --> Log[명령 로그]
+    A[1. 새 그림 또는 열기] --> B[2. 도구와 색 선택 후 그리기]
+    B --> C[3. 보기 조정과 영역 편집]
+    C --> D[4. 결과 확인 후 저장]
+    C -. 실행 취소 및 다시 실행 .-> B
 ```
 
-### 소스 빌드
+| ① 열고 그리기 | ② 크게 보거나 전체 보기 |
+| --- | --- |
+| ![사각형 도구로 빈 캔버스에 파란 테두리를 그린 화면](docs/media/basic-01-draw.png) | ![200%로 확대된 그림과 하단 배율 표시](docs/media/basic-02-zoom.png) |
+| `Ctrl+N`으로 새 그림을 만들거나 `Ctrl+O`로 이미지를 엽니다. 도구와 색을 고르고 드래그합니다. | 하단에서 확대·축소합니다. **보기 → 화면에 맞추기**로 전체 이미지를 볼 수 있습니다. |
 
-Visual Studio 2022에 **v143 C++ x64 도구**, **Windows SDK**, **C++ MFC x86/x64**를 설치합니다. [MyPaint.sln](MyPaint.sln)을 열고 **Release | x64**로 빌드하거나 VS 2022 x64 개발자 명령 프롬프트에서 아래 명령을 실행합니다.
+| ③ 영역 수정 | ④ 되돌리고 저장하기 |
+| --- | --- |
+| ![그림을 둘러싼 점선 선택 영역과 자르기 버튼](docs/media/basic-03-crop.png) | ![실행 취소로 원래 캔버스 영역을 되살린 화면](docs/media/basic-04-undo.png) |
+| **선택**으로 범위를 잡고 **이미지 → 자르기**를 누릅니다. 복사·붙여넣기 후에는 드래그로 이동하고 `Enter`나 영역 밖 클릭으로 확정합니다. | `Ctrl+Z`와 `Ctrl+Y`로 결과를 비교합니다. `Ctrl+S`로 BMP·PNG·JPEG 중 하나를 저장합니다. |
+
+연필·브러시·지우개, 직선·사각형·타원, 채우기·스포이드·텍스트를 사용할 수 있습니다. `Shift`를 누른 채 도형을 그리면 45° 직선·정사각형·정원으로 맞춰집니다. 회전·뒤집기·크기 조정은 **이미지** 그룹에서 실행합니다.
+
+## MCP 사용
+
+MyPaint의 차별화 기능은 **AI 채팅에서 현재 열린 그림을 편집하는 로컬 MCP**입니다. 요청과 결과를 **MCP 명령 로그**에서 확인할 수 있고, AI가 그린 선도 `Ctrl+Z`로 되돌릴 수 있습니다.
+
+### 영상 · 상태 조회, 200% 확대, 직선 그리기
+
+https://github.com/user-attachments/assets/6d5e4179-6df8-4617-b6b2-be401da5bbea
+
+[MCP 사용 영상 MP4 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-mcp-demo.mp4)
+
+```mermaid
+flowchart TD
+    A[1. 상단 물음표로 연결 안내 열기] --> B{지시문 선택}
+    B -->|이번 채팅에서 사용| C[바로 사용 지시문 뒤에 요청 작성]
+    B -->|다음 채팅에서도 사용| D[mypaint 스킬 등록]
+    C --> E[2. 로컬 클라이언트에 MCP 연결]
+    D --> E
+    E --> F[3. MyPaint에서 MCP 켜기]
+    F --> G[4. AI 채팅에서 요청]
+    G --> H[5. 캔버스와 명령 로그 확인]
+```
+
+| ① 지시문 선택 | ② 연결 후 캔버스 조회 |
+| --- | --- |
+| ![MCP 연결 안내에서 스킬 없이 바로 사용과 스킬 설치용을 선택하는 화면](docs/media/mcp-01-guide.png) | ![MCP를 켜고 800×600 캔버스 상태를 조회한 화면과 성공 로그](docs/media/mcp-02-state.png) |
+| **스킬 없이 바로 사용**은 복사문 끝 `원하는 동작:` 아래에 요청을 적습니다. **스킬 설치용**은 다음 채팅에서도 `mypaint`를 불러오는 방식입니다. | 같은 Windows 로그인 세션에서 AI 클라이언트를 엽니다. 최초 연결에만 `MyPaint.exe --mcp-stdio`를 등록하고, MyPaint에서 **MCP 켜짐**으로 바꿉니다. |
+
+**③ 실행 결과 확인** · 아래 영상 예제를 요청하면 상태 조회, 200% 배율, 직선 그리기가 명령 로그에 차례로 표시됩니다.
+
+> MyPaint 캔버스 상태를 조회해 줘. 화면을 200%로 확대하고, (210, 200)에서 (575, 370)까지 `#0055AA` 색으로 12픽셀 직선을 그려 줘.
+
+![Antigravity CLI에서 200% 확대와 파란 직선을 실행한 MyPaint 캔버스 및 세 건의 성공 로그](docs/media/mypaint-mcp.png)
+
+연결 안내에는 Codex CLI, Claude Code, `agy.exe`, Antigravity 데스크톱 앱의 등록 예시가 들어 있습니다. 처음에는 `get_canvas_state`로 연결을 확인하고, `set_zoom`으로 배율을 바꾸거나 `draw_line`으로 이미지 좌표를 잇습니다. [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Antigravity MCP](https://antigravity.google/docs/mcp/)
+
+## 설계와 제작
+
+```mermaid
+flowchart LR
+    UI[MFC 화면과 편집 도구] -->|직접 조작| VIEW[캔버스 입력과 렌더링]
+    AI[로컬 AI 클라이언트] -->|MCP stdio| BRIDGE[MyPaint.exe 브리지]
+    BRIDGE -->|같은 Windows 로그온 세션의 명명된 파이프| GUI[GUI 스레드의 MCP 처리]
+    GUI --> VIEW
+    GUI --> LOG[명령과 결과 로그]
+    VIEW --> DOC[문서 모델과 픽셀]
+    DOC <--> HISTORY[Undo와 Redo]
+    DOC <--> IMAGE[GDI+ 이미지 입출력]
+```
+
+캔버스와 기본 그리기부터 만들고 선택·변환·저장·이력을 연결한 뒤 MCP를 추가했습니다. 직접 조작과 MCP 명령은 같은 문서 모델을 거칩니다. C++14와 MFC로 UI를 만들고, 화면은 GDI의 32비트 DIB와 이중 버퍼로 그립니다. 변경 영역 중심으로 편집 이력을 저장하며, 이력 메모리는 192 MiB로 제한합니다. MCP 브리지는 JSON-RPC를 전달하고 캔버스 변경은 GUI 스레드에서 적용합니다.
+
+### 실행과 빌드
+
+Windows 10/11 x64에서는 [Release의 MyPaint.exe](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/MyPaint.exe)를 바로 실행할 수 있습니다. 소스에서 빌드할 때는 VS 2022의 v143 C++ x64 도구, Windows SDK, C++ MFC x86/x64를 설치합니다. [MyPaint.sln](MyPaint.sln)의 **Release | x64** 구성을 빌드하면 `x64\Release\MyPaint.exe`가 생성됩니다.
 
 ```cmd
 msbuild MyPaint.sln /t:Build /p:Configuration=Release /p:Platform=x64
 ```
 
-실행 파일은 `x64\Release\MyPaint.exe`입니다. 디버그 빌드는 `/p:Configuration=Debug`를 사용합니다. Release는 MFC와 C++ 런타임을 정적으로 링크합니다.
+### 검증 순서
 
-### 검증 방법
+```mermaid
+flowchart LR
+    A[Debug와 Release x64 빌드] --> B[실제 화면에서 편집과 파일 입출력 확인]
+    B --> C[로컬 AI의 MCP 호출 확인]
+    C --> D[배포 EXE 의존성과 다운로드 검사]
+```
 
-| 항목 | 확인 방법 |
+| 확인 대상 | 검증 방법 |
 | --- | --- |
-| 빌드와 배포 | Debug·Release x64를 빌드했습니다. Release의 PE 헤더와 DLL 의존성을 검사하고, GitHub에서 받은 EXE의 SHA-256을 로컬 빌드와 대조했습니다. |
-| 편집과 화면 | 개발 PC에서 150% DPI로 창 너비를 조절해 **더보기** 전환을 확인했습니다. 선택 영역을 자른 뒤 이미지 치수가 바뀌는지 확인하고, Undo·Redo의 복원 결과와 저장 후 다시 연 이미지를 비교했습니다. |
-| MCP | Codex CLI와 Antigravity CLI로 캔버스를 조작하고 MyPaint 로그, 선의 픽셀 값, Undo 후 복원까지 확인했습니다. Antigravity 데스크톱 앱에서는 상태 조회·200% 확대·직선 요청의 반환값을 확인했습니다. |
-
-개발 도구가 없는 Windows 10/11 환경에서의 설치 없는 실행은 별도 검증이 필요합니다.
+| 편집과 화면 | 150% DPI에서 창 너비를 바꿔 도구 배치를 확인했습니다. 자르기 전후 치수, Undo·Redo, 저장 후 다시 열었을 때의 결과를 비교했습니다. |
+| MCP | Codex CLI와 Antigravity CLI의 실제 요청을 보내 로그와 배율, 직선의 픽셀 값과 Undo 복원을 확인했습니다. Antigravity 데스크톱 앱에서는 세 도구의 반환값을 확인했습니다. |
+| 배포 | Release의 Windows DLL 의존성을 점검하고 공개 다운로드의 SHA-256을 로컬 EXE와 비교했습니다. 개발 도구가 없는 별도 Windows PC에서의 실행은 미검증입니다. |
