@@ -40,11 +40,13 @@ flowchart LR
 
 MyPaint의 차별화 기능은 **AI 채팅에서 현재 열린 그림을 편집하는 로컬 MCP**입니다. 요청과 결과를 **MCP 명령 로그**에서 확인할 수 있고, AI가 그린 선도 `Ctrl+Z`로 되돌릴 수 있습니다.
 
-### 영상 · 상태 조회, 200% 확대, 직선 그리기
+### 영상 · MCP로 자전거 그리기
 
-https://github.com/user-attachments/assets/6d5e4179-6df8-4617-b6b2-be401da5bbea
+https://github.com/user-attachments/assets/dc525882-9929-4780-ab34-ea78794938ca
 
-[MCP 사용 영상 MP4 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-mcp-demo.mp4)
+바퀴 둘레와 스포크를 먼저 그리고, 청록색 프레임과 안장·핸들·페달, 바구니를 더합니다. 로컬 stdio MCP 클라이언트가 `draw_line`을 88번 호출하는 실제 MyPaint 화면입니다.
+
+[자전거 그리기 영상 MP4 다운로드](https://github.com/nothing2that-sys/MyPaint/releases/download/v1.0.0.1/mypaint-mcp-bicycle-demo.mp4)
 
 ```mermaid
 flowchart TD
@@ -63,11 +65,13 @@ flowchart TD
 | ![MCP 연결 안내에서 스킬 없이 바로 사용과 스킬 설치용을 선택하는 화면](docs/media/mcp-01-guide.png) | ![MCP를 켜고 800×600 캔버스 상태를 조회한 화면과 성공 로그](docs/media/mcp-02-state.png) |
 | **스킬 없이 바로 사용**은 복사문 끝 `원하는 동작:` 아래에 요청을 적습니다. **스킬 설치용**은 다음 채팅에서도 `mypaint`를 불러오는 방식입니다. | 같은 Windows 로그인 세션에서 AI 클라이언트를 엽니다. 최초 연결에만 `MyPaint.exe --mcp-stdio`를 등록하고, MyPaint에서 **MCP 켜짐**으로 바꿉니다. |
 
-**③ 실행 결과 확인** · 아래 영상 예제를 요청하면 상태 조회, 200% 배율, 직선 그리기가 명령 로그에 차례로 표시됩니다.
+**③ 캔버스에서 그리기** · AI 클라이언트에 아래처럼 요청할 수 있습니다. 선분별 요청과 결과는 MyPaint 명령 로그에 남습니다.
 
-> MyPaint 캔버스 상태를 조회해 줘. 화면을 200%로 확대하고, (210, 200)에서 (575, 370)까지 `#0055AA` 색으로 12픽셀 직선을 그려 줘.
+> MyPaint의 캔버스 크기를 확인하고, 중앙에 자전거 옆모습을 크게 그려 줘. 검푸른 바퀴 두 개를 여러 선분으로 만들고, 밝은 스포크와 청록색 프레임을 그려 줘. 안장, 핸들, 페달, 주황색 바구니도 추가해 줘.
 
-![Antigravity CLI에서 200% 확대와 파란 직선을 실행한 MyPaint 캔버스 및 세 건의 성공 로그](docs/media/mypaint-mcp.png)
+| 바퀴와 스포크 | 프레임과 부품을 더한 완성 화면 |
+| --- | --- |
+| ![MyPaint MCP로 그린 두 바퀴와 스포크](docs/media/mcp-bicycle-wheels.png) | ![MyPaint MCP로 완성한 자전거 옆모습](docs/media/mcp-bicycle-finished.png) |
 
 연결 안내에는 Codex CLI, Claude Code, `agy.exe`, Antigravity 데스크톱 앱의 등록 예시가 들어 있습니다. 처음에는 `get_canvas_state`로 연결을 확인하고, `set_zoom`으로 배율을 바꾸거나 `draw_line`으로 이미지 좌표를 잇습니다. [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Antigravity MCP](https://antigravity.google/docs/mcp/)
 
