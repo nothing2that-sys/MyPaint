@@ -1,0 +1,8 @@
+.vs/
+x64/
+obj/
+/ai_sessions/
+*.user
+*.aps
+*.ipch
+*.pdb

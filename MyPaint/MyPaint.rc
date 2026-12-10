@@ -1,0 +1,189 @@
+#pragma code_page(65001)
+#include "Resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+#include "verrsrc.h"
+
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+#ifdef APSTUDIO_INVOKED
+
+1 TEXTINCLUDE
+BEGIN
+    "Resource.h\0"
+END
+
+2 TEXTINCLUDE
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "#include ""verrsrc.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#include ""res\\MyPaint.rc2""\r\n"
+    "#include ""afxres.rc""\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif
+
+IDR_MYPAINT_MENU MENU
+BEGIN
+    POPUP "파일(&F)"
+    BEGIN
+        MENUITEM "새로 만들기(&N)\tCtrl+N", ID_PAINT_NEW
+        MENUITEM "열기(&O)...\tCtrl+O", ID_PAINT_OPEN
+        MENUITEM "저장(&S)\tCtrl+S", ID_PAINT_SAVE
+        MENUITEM "다른 이름으로 저장...", ID_PAINT_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "종료(&X)", ID_PAINT_EXIT
+    END
+    POPUP "편집(&E)"
+    BEGIN
+        MENUITEM "실행 취소(&U)\tCtrl+Z", ID_PAINT_UNDO
+        MENUITEM "다시 실행(&R)\tCtrl+Y", ID_PAINT_REDO
+        MENUITEM SEPARATOR
+        MENUITEM "복사(&C)\tCtrl+C", ID_PAINT_COPY
+        MENUITEM "붙여넣기(&P)\tCtrl+V", ID_PAINT_PASTE
+        MENUITEM "선택 영역 삭제\tDelete", ID_PAINT_DELETE
+        MENUITEM "선택 영역 자르기", ID_IMAGE_CROP
+        MENUITEM "캔버스 초기화", ID_PAINT_CLEAR
+    END
+    POPUP "보기(&V)"
+    BEGIN
+        MENUITEM "확대", ID_PAINT_ZOOM_IN
+        MENUITEM "축소", ID_PAINT_ZOOM_OUT
+        MENUITEM "100%", ID_PAINT_ZOOM_ACTUAL
+        MENUITEM "화면에 맞추기", ID_PAINT_ZOOM_FIT
+    END
+    POPUP "MCP(&M)"
+    BEGIN
+        MENUITEM "연결 안내(&H)...", ID_MCP_GUIDE
+    END
+END
+
+IDD_MYPAINT_DIALOG DIALOGEX 0, 0, 650, 420
+STYLE DS_SETFONT | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "MyPaint"
+MENU IDR_MYPAINT_MENU
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+END
+
+IDD_CANVAS_SIZE DIALOGEX 0, 0, 190, 87
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "새 캔버스"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "너비(px)(&W)",IDC_STATIC,10,13,74,11
+    EDITTEXT        IDC_CANVAS_WIDTH,92,10,86,15,ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT           "높이(px)(&H)",IDC_STATIC,10,34,74,11
+    EDITTEXT        IDC_CANVAS_HEIGHT,92,31,86,15,ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "만들기",IDOK,69,61,52,15
+    PUSHBUTTON      "취소",IDCANCEL,126,61,52,15
+END
+
+IDD_IMAGE_SIZE DIALOGEX 0, 0, 190, 104
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "이미지 크기 조정"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "너비(px)(&W)",IDC_STATIC,10,13,74,11
+    EDITTEXT        IDC_CANVAS_WIDTH,92,10,86,15,ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT           "높이(px)(&H)",IDC_STATIC,10,34,74,11
+    EDITTEXT        IDC_CANVAS_HEIGHT,92,31,86,15,ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    CONTROL         "비율 유지(&A)",IDC_IMAGE_KEEP_RATIO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,53,112,12
+    DEFPUSHBUTTON   "적용",IDOK,69,77,52,15
+    PUSHBUTTON      "취소",IDCANCEL,126,77,52,15
+END
+
+IDD_MCP_LOG DIALOGEX 0, 0, 430, 142
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "MCP 명령 로그"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_MCP_LOG_LIST,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,4,4,422,134
+END
+
+IDD_MCP_GUIDE DIALOGEX 0, 0, 365, 246
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "MyPaint MCP 연결 안내"
+FONT 9, "맑은 고딕", 0, 0, 0x1
+BEGIN
+    LTEXT           "복사한 지시문을 로컬 AI 채팅에 붙여넣으세요.",IDC_STATIC,10,9,345,12
+    CONTROL         "스킬 없이 바로 사용",IDC_MCP_GUIDE_QUICK,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,10,25,120,12
+    CONTROL         "스킬 설치용",IDC_MCP_GUIDE_SKILL,"Button",BS_AUTORADIOBUTTON,138,25,106,12
+    EDITTEXT        IDC_MCP_GUIDE_PROMPT,10,43,345,171,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | WS_VSCROLL | WS_GROUP | WS_TABSTOP
+    LTEXT           "",IDC_MCP_GUIDE_STATUS,10,222,216,14,SS_CENTERIMAGE
+    PUSHBUTTON      "지시문 복사",IDC_MCP_GUIDE_COPY,228,220,65,16
+    DEFPUSHBUTTON   "닫기",IDCANCEL,300,220,55,16
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "MyPaint"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "MyPaint.exe"
+            VALUE "OriginalFilename", "MyPaint.exe"
+            VALUE "ProductName", "MyPaint"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#include "res\\MyPaint.rc2"
+#include "afxres.rc"
+#endif
+
+#endif

@@ -1,0 +1,75 @@
+//{{NO_DEPENDENCIES}}
+#define IDD_MYPAINT_DIALOG       102
+#define IDD_CANVAS_SIZE          103
+#define IDR_MYPAINT_MENU         104
+#define IDD_IMAGE_SIZE           105
+#define IDC_CANVAS_WIDTH         1000
+#define IDC_CANVAS_HEIGHT        1001
+#define IDC_PAINT_CANVAS         1002
+#define IDC_PAINT_STATUS         1003
+#define IDC_PAINT_ZOOM           1004
+#define IDC_PAINT_ZOOM_SLIDER    1005
+#define IDC_IMAGE_KEEP_RATIO     1006
+#define IDC_TOOL_GROUP_BASE      1010
+#define ID_PAINT_NEW             32771
+#define ID_PAINT_OPEN            32772
+#define ID_PAINT_SAVE            32773
+#define ID_PAINT_SAVE_AS         32774
+#define ID_PAINT_EXIT            32775
+#define ID_PAINT_UNDO            32776
+#define ID_PAINT_REDO            32777
+#define ID_PAINT_COPY            32778
+#define ID_PAINT_PASTE           32779
+#define ID_PAINT_CLEAR           32780
+#define ID_PAINT_ZOOM_OUT        32781
+#define ID_PAINT_ZOOM_IN         32782
+#define ID_PAINT_ZOOM_ACTUAL     32783
+#define ID_TOOL_SELECT           32784
+#define ID_TOOL_PENCIL           32785
+#define ID_TOOL_BRUSH            32786
+#define ID_TOOL_ERASER           32787
+#define ID_TOOL_FILL             32788
+#define ID_TOOL_PICK             32789
+#define ID_TOOL_TEXT             32790
+#define ID_TOOL_LINE             32791
+#define ID_TOOL_RECTANGLE        32792
+#define ID_TOOL_ELLIPSE          32793
+#define ID_TOOL_WIDTH            32794
+#define ID_TOOL_ROTATE           32795
+#define ID_TOOL_FLIP             32796
+#define ID_TOOL_RESIZE           32797
+#define ID_TOOL_FOREGROUND       32798
+#define ID_TOOL_BACKGROUND       32799
+#define ID_TOOL_COLOR_FIRST      32800
+#define ID_TOOL_COLOR_LAST       32807
+#define ID_TOOL_COLOR_DIALOG     32808
+#define ID_TOOL_MORE             32809
+#define ID_TOOL_TEXT_FONT        32810
+#define ID_IMAGE_ROTATE_LEFT     32811
+#define ID_IMAGE_ROTATE_RIGHT    32812
+#define ID_IMAGE_ROTATE_180      32813
+#define ID_IMAGE_FLIP_HORIZONTAL 32814
+#define ID_IMAGE_FLIP_VERTICAL   32815
+#define ID_MCP_TOGGLE             32816
+#define ID_MCP_LOG                32817
+#define ID_IMAGE_CROP             32818
+#define ID_PAINT_ZOOM_FIT         32819
+#define ID_PAINT_DELETE           32820
+#define ID_MCP_GUIDE              32821
+#define IDD_MCP_LOG                 129
+#define IDD_MCP_GUIDE               130
+#define IDC_MCP_LOG_LIST           1020
+#define IDC_MCP_GUIDE_PROMPT       1021
+#define IDC_MCP_GUIDE_COPY         1022
+#define IDC_MCP_GUIDE_STATUS       1023
+#define IDC_MCP_GUIDE_QUICK        1024
+#define IDC_MCP_GUIDE_SKILL        1025
+
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        131
+#define _APS_NEXT_COMMAND_VALUE         32822
+#define _APS_NEXT_CONTROL_VALUE         1026
+#define _APS_NEXT_SYMED_VALUE           101
+#endif
+#endif
